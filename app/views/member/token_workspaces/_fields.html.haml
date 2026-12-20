@@ -1,0 +1,7 @@
+%div
+  .mt-3
+    = f.input :environment_id, as: :hidden
+    = f.input :scopable_id, as: :hidden
+    = f.input :scopable_type, as: :hidden
+    = f.input :name
+    = f.input :expiration, as: :string, input_html: { value: DateTime.now.advance(days: 7), data: { controller: "datepicker", datepicker_max_date_value: DateTime.now.advance(years: 1, days: -1) } }

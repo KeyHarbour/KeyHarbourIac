@@ -1,0 +1,63 @@
+.row.g-2.align-items-center
+  .col
+    %h1.page-title
+      = icon '0kh-state_stores'
+      = t('.state_files')
+  .col-auto
+    .btn-list
+      = link_to member_state_store_items_path(workspace_id: @workspace.id, environment_id: @environment), class: "btn btn-sm" do
+        = icon 'arrow-left'
+        = t('.statefile')
+
+
+.row.row-cards
+  .row.g-5
+    .col-sm-3
+      #toc-nav.sticky-top.toc-scroll-pane
+        %h2 Resources list
+        %nav#pills.nav.nav-vertical.nav-pills
+          - @item.resources.each do |resource|
+            = link_to "##{resource['name']}", class: "nav-link" do
+              .col
+                .fw-medium
+                  %strong #{resource['name']} (#{@item.instances_count([resource])})
+                .text-secondary= resource['type']
+    .col-sm{"data-bs-offset" => "0", "data-bs-spy" => "scroll", "data-bs-target" => "#pills"}
+      .card.card-lg
+        .card-body
+          - @item.resources.each do |resource|
+
+            .card.mb-4
+              .card-header
+                %h2.scrollspy-target{id: resource['name']}= resource['name']
+                .card-actions
+
+                  = link_to remove_member_state_store_item_path(@item, resource_name: resource['name']), class: "btn btn-danger btn-sm", data: {turbo_method: :delete, turbo_confirm: t(".confirm_delete", name: resource['name']), bs_toggle: "tooltip", bs_placement: "top", bs_title: t(".delete_hint")}, aria: { label: t(".delete_hint") } do
+                    = succeed t('.delete') do
+                      = icon 'trash', class: "icon-sm"
+
+              .card-body
+                .datagrid{:style => "--tblr-datagrid-item-width: 7rem"}
+                  - resource.each do |key, value|
+                    - next if key =='instances' || key =='provider'
+                    .datagrid-item
+                      .datagrid-title= key
+                      .datagrid-content= value
+                .datagrid.mt-4{:style => "--tblr-datagrid-item-width: 7rem"}
+                  .datagrid-item
+                    .datagrid-title Provider
+                    .datagrid-content= resource['provider']
+              .card-body
+                .accordion.accordion-flush{id: resource['name']}
+                  - @item.redact_terraform_state(resource)["instances"].each_with_index do |content, index|
+                    .accordion-item
+                      %h2.accordion-header
+                        %button#accordion-button-1-flush.accordion-button{class: (index == 0 ? '' : 'collapsed'), "aria-controls" => "collapse-1-flush", "aria-expanded" => "false", "data-bs-target" => "#collapse-#{resource['name']}-#{index}", "data-bs-toggle" => "collapse", :type => "button"}
+                          = icon "app-window"
+                          Instance #{index + 1}
+                          %span.accordion-button-toggle
+                            = icon "chevron-down", class: 'icon-lg'
+                      .accordion-collapse.collapse{class: (index == 0 ? 'show' : ''), id: "collapse-#{resource['name']}-#{index}", "aria-labelledby" => "accordion-button-1-flush", "data-bs-parent" => "##{resource['name']}", :role => "region"}
+                        .accordion-body
+                          %pre
+                            %code= JSON.pretty_generate(content)

@@ -1,0 +1,2 @@
+module Member::ProjectsHelper
+end

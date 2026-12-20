@@ -1,0 +1,19 @@
+.row.g-2.align-items-center.mb-4
+  .col
+    %h1.page-title
+      = icon "0kh-organizations"
+      = t('.create_organization')
+  .col-auto.ms-auto.d-print-none
+.col-12
+  = simple_form_for @item, url: organization_member_wizard_path, html: {class: "card"}, wrapper: "horizontal_form"  do |f|
+    = render partial: "steps", locals: {target: 'organization'}
+    .card-body
+      .mt-2
+        = render partial: "form_error", locals: { form_table: @item }
+        -# = render partial: "flash"
+        = render partial: "member/organizations/fields", locals: { f: f }
+
+    .card-footer.text-end
+      .d-flex
+        %a.btn.btn-link{:href => back_path} Cancel
+        %button.btn.btn-primary.ms-auto{:type => "submit"}=  t('globals.next')

@@ -1,0 +1,15 @@
+search:
+  relative_roots:
+    - app/controllers
+    - app/helpers
+    - app/mailers
+    - app/presenters
+    - app/views
+    - app/ee/views
+    - app/ee/controllers
+data:
+  write:
+    - config/locales/ee.keyharbour.%{locale}.yml
+  read:
+    - config/locales/**/*.%{locale}.yml
+    - config/locales/%{locale}.yml

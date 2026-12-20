@@ -1,0 +1,23 @@
+%div
+  .mt-3
+    = f.input :name
+  .mt-3
+    = f.input :description, input_html: { style: 'height: 100px;' }
+  %div{ data: { controller: "nested-form" } }
+    .d-flex.justify-content-between.align-items-center.mt-4.mb-2
+      %h4.mb-0 Environments
+      %button.btn.btn-sm.btn-outline-primary{ type: "button", data: { action: "nested-form#add" } }
+        = icon 'plus'
+        Ajouter un environnement
+
+    -# Template caché utilisé par Stimulus pour cloner de nouvelles lignes
+    %template{ data: { nested_form_target: "template" } }
+      = f.simple_fields_for :environments, Environment.new, child_index: "NEW_RECORD" do |env_form|
+        = render "member/organizations/environment_fields", f: env_form
+
+    -# Affichage des environnements existants (ou pré-initialisés)
+    = f.simple_fields_for :environments do |env_form|
+      = render "member/organizations/environment_fields", f: env_form
+
+    -# Point d'insertion des nouvelles lignes ajoutées au clic
+    %div{ data: { nested_form_target: "target" } }

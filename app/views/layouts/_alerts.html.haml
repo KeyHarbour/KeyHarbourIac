@@ -1,0 +1,222 @@
+.nav-item.dropdown.d-none.d-md-flex
+  %a.nav-link.px-0{"aria-expanded" => "false", "aria-label" => "Show notifications", "data-bs-auto-close" => "outside", "data-bs-toggle" => "dropdown", :href => "#"}
+    / Download SVG icon from http://tabler.io/icons/icon/bell
+    %svg.icon{"aria-hidden" => "true", :fill => "none", :focusable => "false", :height => "24", :stroke => "currentColor", "stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :viewbox => "0 0 24 24", :width => "24", :xmlns => "http://www.w3.org/2000/svg"}
+      %path{:d => "M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"}
+      %path{:d => "M9 17v1a3 3 0 0 0 6 0v-1"}
+    %span.badge.bg-red
+  / BEGIN NAVBAR NOTIFICATIONS
+  .dropdown-menu.dropdown-menu-arrow.dropdown-menu-end.dropdown-menu-card{:style => "width: 24rem"}
+    .card
+      .card-header.gap-2
+        %h2.card-title Notifications
+        %span.badge.bg-primary-lt 4 new
+        %a.btn.btn-ghost.btn-sm.ms-auto{:href => "#"} Mark all as read
+      .scrollable{:style => "max-height: 24rem"}
+        .list-group.list-group-flush.list-group-hoverable
+          .list-group-header.sticky-top.bg-surface-secondary Today
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm{:slot => "media", :style => "background-image: url(./static/avatars/052f.jpg)"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-reset{:href => "#"}
+                %strong Jeffie Lewzey
+                commented on #29604
+              .list-group-item-description Looks good, but the text decoration classes need a docs entry.
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                2m
+                %span.status-dot.status-primary
+                  %span.visually-hidden Unread
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm.bg-green-lt{:slot => "media"}
+                / Download SVG icon from http://tabler.io/icons/icon/rocket
+                %svg.icon{"aria-hidden" => "true", :fill => "none", :focusable => "false", :height => "24", :stroke => "currentColor", "stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :viewbox => "0 0 24 24", :width => "24", :xmlns => "http://www.w3.org/2000/svg"}
+                  %path{:d => "M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3"}
+                  %path{:d => "M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3"}
+                  %path{:d => "M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-reset{:href => "#"}
+                %strong Deployment
+                finished
+              .list-group-item-description tabler-preview is live on production
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                1h
+                %span.status-dot.status-primary
+                  %span.visually-hidden Unread
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm{:slot => "media", :style => "background-image: url(./static/avatars/000f.jpg)"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-reset{:href => "#"}
+                %strong Emmy Levet
+                mentioned you in #29734
+              .list-group-item-description @you can we rename justify-content:between before the release?
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                3h
+                %span.status-dot.status-primary
+                  %span.visually-hidden Unread
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm.bg-red-lt{:slot => "media"}
+                / Download SVG icon from http://tabler.io/icons/icon/alert-triangle
+                %svg.icon{"aria-hidden" => "true", :fill => "none", :focusable => "false", :height => "24", :stroke => "currentColor", "stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :viewbox => "0 0 24 24", :width => "24", :xmlns => "http://www.w3.org/2000/svg"}
+                  %path{:d => "M12 9v4"}
+                  %path{:d => "M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0"}
+                  %path{:d => "M12 16h.01"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-reset{:href => "#"}
+                %strong Build #4821
+                failed
+              .list-group-item-description Lint step exited with code 1 on branch dev
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                4h
+                %span.status-dot.status-primary
+                  %span.visually-hidden Unread
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm{:slot => "media", :style => "background-image: url(./static/avatars/006m.jpg)"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-secondary{:href => "#"}
+                %strong Lorry Mion
+                approved your pull request
+              .list-group-item-description Add CSS variables for card header tabs
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                6h
+                %span.status-dot.invisible
+                  %span.visually-hidden Read
+          .list-group-header.sticky-top.bg-surface-secondary Yesterday
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm.bg-blue-lt{:slot => "media"}
+                / Download SVG icon from http://tabler.io/icons/icon/credit-card
+                %svg.icon{"aria-hidden" => "true", :fill => "none", :focusable => "false", :height => "24", :stroke => "currentColor", "stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :viewbox => "0 0 24 24", :width => "24", :xmlns => "http://www.w3.org/2000/svg"}
+                  %path{:d => "M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8"}
+                  %path{:d => "M3 10l18 0"}
+                  %path{:d => "M7 15l.01 0"}
+                  %path{:d => "M11 15l2 0"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-secondary{:href => "#"}
+                %strong Invoice #1042
+                was paid
+              .list-group-item-description $1,250.00 from Acme Corporation
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                1d
+                %span.status-dot.invisible
+                  %span.visually-hidden Read
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm{:slot => "media"} SA
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-secondary{:href => "#"}
+                %strong Sunny Airey
+                joined your team
+              .list-group-item-description Design · invited by Paweł Kuna
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                1d
+                %span.status-dot.invisible
+                  %span.visually-hidden Read
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm.bg-purple-lt{:slot => "media"}
+                / Download SVG icon from http://tabler.io/icons/icon/git-merge
+                %svg.icon{"aria-hidden" => "true", :fill => "none", :focusable => "false", :height => "24", :stroke => "currentColor", "stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :viewbox => "0 0 24 24", :width => "24", :xmlns => "http://www.w3.org/2000/svg"}
+                  %path{:d => "M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"}
+                  %path{:d => "M5 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"}
+                  %path{:d => "M15 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"}
+                  %path{:d => "M7 8l0 8"}
+                  %path{:d => "M7 8a4 4 0 0 0 4 4h4"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-secondary{:href => "#"}
+                %strong Pull request #3396
+                was merged
+              .list-group-item-description Add CSS variables for card header tabs and stamp
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                1d
+                %span.status-dot.invisible
+                  %span.visually-hidden Read
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm{:slot => "media", :style => "background-image: url(./static/avatars/005f.jpg)"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-secondary{:href => "#"}
+                %strong Dyann Escala
+                replied to your comment
+              .list-group-item-description Agreed, the stamp should follow the card radius.
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                1d
+                %span.status-dot.invisible
+                  %span.visually-hidden Read
+          .list-group-header.sticky-top.bg-surface-secondary Earlier
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm{:slot => "media", :style => "background-image: url(./static/avatars/002f.jpg)"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-secondary{:href => "#"}
+                %strong Kellie Skingley
+                assigned you to #29736
+              .list-group-item-description Update change-version.js
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                2d
+                %span.status-dot.invisible
+                  %span.visually-hidden Read
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm.bg-orange-lt{:slot => "media"}
+                / Download SVG icon from http://tabler.io/icons/icon/lock
+                %svg.icon{"aria-hidden" => "true", :fill => "none", :focusable => "false", :height => "24", :stroke => "currentColor", "stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :viewbox => "0 0 24 24", :width => "24", :xmlns => "http://www.w3.org/2000/svg"}
+                  %path{:d => "M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6"}
+                  %path{:d => "M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"}
+                  %path{:d => "M8 11v-4a4 4 0 1 1 8 0v4"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-secondary{:href => "#"}
+                %strong New sign-in
+                from Chrome on macOS
+              .list-group-item-description Warsaw, Poland · if this was not you, reset your password
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                3d
+                %span.status-dot.invisible
+                  %span.visually-hidden Read
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm{:slot => "media", :style => "background-image: url(./static/avatars/008f.jpg)"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-secondary{:href => "#"}
+                %strong Tessie Curzon
+                starred tabler/tabler
+              .list-group-item-description You now have 40,000 stars
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                5d
+                %span.status-dot.invisible
+                  %span.visually-hidden Read
+          .list-group-item
+            .list-group-item-media
+              %span.avatar.avatar-sm.bg-teal-lt{:slot => "media"}
+                / Download SVG icon from http://tabler.io/icons/icon/download
+                %svg.icon{"aria-hidden" => "true", :fill => "none", :focusable => "false", :height => "24", :stroke => "currentColor", "stroke-linecap" => "round", "stroke-linejoin" => "round", "stroke-width" => "2", :viewbox => "0 0 24 24", :width => "24", :xmlns => "http://www.w3.org/2000/svg"}
+                  %path{:d => "M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"}
+                  %path{:d => "M7 11l5 5l5 -5"}
+                  %path{:d => "M12 4l0 12"}
+            .list-group-item-content
+              %a.list-group-item-title.stretched-link.text-secondary{:href => "#"}
+                %strong Export
+                is ready
+              .list-group-item-description customers-2026-10.csv · 2.4 MB
+            .list-group-item-meta
+              .d-flex.align-items-center.gap-2.small
+                1w
+                %span.status-dot.invisible
+                  %span.visually-hidden Read
+      %a.card-footer.text-center{:href => "#"} View all notifications

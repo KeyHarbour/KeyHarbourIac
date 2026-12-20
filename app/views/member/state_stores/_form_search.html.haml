@@ -1,0 +1,54 @@
+.col-md-3
+  = simple_form_for @item, url: member_state_stores_path, html: { class: "sticky-top" }, method: :get, wrapper: "horizontal_form" do |f|
+    = turbo_frame_tag "state_store_filters", data: { controller: "cascade-form", cascade_form_url_value: member_state_stores_path } do
+      .mb-4
+        = f.input :organization_id,
+          as: :select,
+          collection: Current.organizations.order(:name),
+          selected: @item.organization_id,
+          include_blank: "Toutes les organisations",
+          required: false,
+          wrapper_html: { class: "mb-0" },
+          input_html: { data: { controller: "tom-select", action: "change->cascade-form#refresh" } }
+      .mb-4
+        = f.input :project_id,
+          as: :select,
+          collection: @available_projects,
+          selected: @item.project_id,
+          include_blank: "Tous les projets",
+          disabled: @item.organization_id.blank?,
+          required: false,
+          wrapper_html: { class: "mb-0" },
+          input_html: { data: { controller: "tom-select", action: "change->cascade-form#refresh" } }
+      .mb-4
+        = f.input :workspace_id,
+          as: :select,
+          collection: @available_workspaces,
+          selected: @item.workspace_id,
+          include_blank: "Tous les workspaces",
+          disabled: @item.project_id.blank?,
+          required: false,
+          wrapper_html: { class: "mb-0" },
+          input_html: { data: { controller: "tom-select", action: "change->cascade-form#refresh" } }
+      .mb-4
+        = f.input :environment_ids,
+          as: :select,
+          collection: @available_environments,
+          selected: @item.environment_ids,
+          include_blank: "Tous les environments",
+          disabled: @item.project_id.blank?,
+          required: false,
+          wrapper_html: { class: "mb-0" },
+          input_html: { multiple: true, data: { controller: "tom-select" } }
+      -#     .hr-text= t('globals.or', default: 'OR')
+      -#
+      -#     .mb-4
+      -#       = f.input :environment_names,
+      -#         as: :select,
+      -#         collection: Environment.distinct.order(:name).pluck(:name),
+      -#         required: false,
+      -#         input_html: { multiple: true, data: { controller: "tom-select" }, placeholder: "Sélectionner des environnements..." }
+
+    .mt-5
+      %button.btn.btn-primary.w-100{ type: "submit" } Confirm changes
+      = link_to "Reset to defaults", member_state_stores_path, class: "btn btn-link w-100"

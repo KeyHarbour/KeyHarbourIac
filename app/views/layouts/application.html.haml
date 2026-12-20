@@ -1,0 +1,80 @@
+!!!
+%html{:lang => "en",  "data-bs-navbar" => "sticky"}
+  %head
+    = render partial: "layouts/google_tag"
+    %meta{:content => "text/html; charset=UTF-8", "http-equiv" => "Content-Type"}/
+    %meta{:charset => "utf-8"}/
+    %meta{:content => "width=device-width, initial-scale=1, viewport-fit=cover", :name => "viewport"}/
+    %meta{:content => "ie=edge", "http-equiv" => "X-UA-Compatible"}/
+    %meta{ name: "turbo-cache-control", content: "no-preview" }
+    %title KeyHarbour IaC
+    %meta{:content => "", :name => "description"}/
+    = csrf_meta_tags
+    = csp_meta_tag
+    = yield :head
+    %link{:href => "/apple-touch-icon.png", :rel => "apple-touch-icon", :sizes => "180x180"}/
+    %link{:href => "/favicon-32x32.png", :rel => "icon", :sizes => "32x32", :type => "image/png"}/
+    %link{:href => "/favicon-16x16.png", :rel => "icon", :sizes => "16x16", :type => "image/png"}/
+    %link{:href => "/site.webmanifest", :rel => "manifest"}/
+    = stylesheet_link_tag :app, "data-turbo-track": "reload"
+    = javascript_importmap_tags
+  %body
+    %a.visually-hidden-focusable.skip-link{:href => "#content"} Skip to main content
+    .page
+      %aside.navbar.navbar-vertical.navbar-expand-lg
+        .container-fluid
+          .navbar-brand.navbar-brand-autodark
+            = link_to root_path do
+              = image_tag "harbor.png"
+      %header.navbar.navbar-expand-md.d-print-none
+        .container-xl
+          / BEGIN NAVBAR TOGGLER
+          %button.navbar-toggler{"aria-controls" => "navbar-menu", "aria-expanded" => "false", "aria-label" => "Toggle primary navigation", "data-bs-target" => "#navbar-menu", "data-bs-toggle" => "collapse", :type => "button"}
+            %span.navbar-toggler-icon
+          / END NAVBAR TOGGLER
+          / BEGIN NAVBAR LOGO
+          .navbar-brand.navbar-brand-autodark.pe-0.pe-md-3
+            = link_to root_path do
+              = image_tag "harbor.png"
+          .navbar-nav.flex-row.order-md-last
+            .d-none.d-md-flex.me-3
+              -# = render "layouts/alerts"
+              .nav-item.dropdown.d-none.d-md-flex
+                %a.nav-link.px-0{"aria-expanded" => "false", "aria-label" => "Select language", "data-bs-auto-close" => "outside", "data-bs-toggle" => "dropdown", :href => "#"}
+                  = I18n.locale.upcase
+                .dropdown-menu.dropdown-menu-arrow.dropdown-menu-end
+                  = link_to "English", url_for(locale: :en), class: "dropdown-item #{'active' if I18n.locale == :en}", data: { lang: "en" }
+                  = link_to "Français", url_for(locale: :fr), class: "dropdown-item #{'active' if I18n.locale == :fr}", data: { lang: "fr" }
+
+
+            .nav-item.dropdown
+              %a.nav-link.d-flex.lh-1.p-0.px-2{"aria-label" => "Open user menu", "data-bs-toggle" => "dropdown", :href => "#"}
+                %span.avatar.avatar-sm{:style => "background-image: url(#{Gravatar.src(Current.user.email_address, 32)})"}
+                .d-none.d-xl-block.ps-2
+                  %div= Current.account.full_name
+                  .mt-1.small.text-secondary= Current.user.email_address
+              .dropdown-menu.dropdown-menu-end.dropdown-menu-arrow
+                %a.dropdown-item{:href => "https://keyharbour.atlassian.net/servicedesk/customer/portal/1"} Help
+                = link_to t('.logout'), session_path, method: :delete, data: { turbo_method: :delete, turbo_confirm: "Logout"}, class: 'dropdown-item'
+          = render partial: "layouts/navbar"
+      .page-wrapper
+        %main#content.d-flex.flex-column.flex-fill
+          = render partial: "header"
+          .page-body
+            .container-xl
+              = yield
+        %footer.footer.footer-transparent.d-print-none
+          .container-xl
+            .row.text-center.align-items-center.flex-row-reverse
+              .col-lg-auto.ms-lg-auto
+                %ul.list-inline.list-inline-dots.mb-0
+                  %li.list-inline-item
+                    = link_to "Docs", "https://docs.keyharbour.ca", class: "link-secondary", target: "_blank"
+                  %li.list-inline-item
+                    = link_to "Support", "https://keyharbour.atlassian.net/servicedesk/customer/portal/1", class: "link-secondary", target: "_blank"
+              .col-12.col-lg-auto.mt-3.mt-lg-0
+                %ul.list-inline.list-inline-dots.mb-0
+                  %li.list-inline-item
+                    © 2025-#{DateTime.now.year} KeyHarbour IaC All rights reserved
+                  %li.list-inline-item
+                    v#{Rails.configuration.version}

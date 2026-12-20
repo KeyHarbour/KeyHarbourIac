@@ -1,0 +1,60 @@
+.row.g-2.align-items-center.mb-4
+  .col
+    %h1.page-title
+      = icon '0kh-state_stores'
+      = t('.state_files')
+  .col-auto
+    .btn-list
+      = link_to member_workspaces_path,
+        class: "btn btn-sm" do
+        = icon 'arrow-left'
+        = t('.workspace')
+      = link_to member_token_workspaces_path(workspace_id: @workspace.id, environment_id: @environment),
+        class: "btn btn-primary btn-sm" do
+        = icon '0kh-tokens'
+        = t('.tokens')
+-# .card.h-100.mb-4
+-#   .card-body
+-#     %h2.card-title Backend file
+-#     %p.card-subtitle
+-#       replace backend in your tf project
+-#       %code backend.tf
+-#       please do not add this file with token into your git repo, the file should be create dynamically at run time
+-#     .code-block
+-#       %button.code-block-copy{"aria-label" => "Copy code", "data-bs-text" => @workspace.tf_backend_code(@environment.name,'YOUR TOKEN'), "data-bs-toggle" => "clipboard", :type => "button"}
+-#         = icon "copy", class: "icon clipboard-label"
+-#         = icon "check", class: "icon clipboard-feedback"
+-#       %pre.bg-dark.text-white
+-#         %code
+-#           %span.code-line
+-#             :preserve
+-#               #{@workspace.tf_backend_code(@environment.name, 'YOUR TOKEN')}
+.row.row-cards
+  .col-lg-12
+    .card
+      .card-header
+        %div
+          %h2.card-title Statefiles
+          %p.card-subtitle
+            #{@workspace.name}
+            = succeed "." do
+              %code #{@environment.name}
+      .list-group.card-list-group
+        - @items.each_with_index do |item, index|
+          .list-group-item
+            .row.g-3.align-items-center
+              .col
+                .fw-medium= link_to item.uuid, member_state_store_item_path(item)
+                .text-secondary= item.published_at.strftime("%d/%m/%Y %H:%M:%S")
+              .col-12.col-sm-auto.d-flex.align-items-center.gap-3
+                .fw-medium.text-nowrap.text-end.ms-auto.ms-sm-0 #{item.resources_count} resources
+                .fw-medium.text-nowrap.text-end.ms-auto.ms-sm-0 #{item.instances_count} instances
+                = link_to copy_member_state_store_item_path(item), class: "btn btn-action", data: {turbo_method: :patch, turbo_confirm: t(".confirm_copy", name: item.uuid), bs_toggle: "tooltip", bs_placement: "top", bs_title: t(".copy_hint")}, aria: { label: t(".copy_hint") } do
+                  = icon "copy", class: "icon-sm"
+                - if index > 0
+                  = link_to pin_member_state_store_item_path(item), class: "btn btn-action", data: {turbo_method: :patch, turbo_confirm: t(".confirm_pin", name: item.uuid), bs_toggle: "tooltip", bs_placement: "top", bs_title: t(".pin_hint")}, aria: { label: t(".pin_hint") } do
+                    = icon "pin", class: "icon-sm"
+                = link_to member_state_store_item_path(item), class: "btn btn-action" do
+                  = icon "edit", class: "icon-sm"
+                = link_to member_state_store_item_path(item), class: "btn btn-action", data: {turbo_method: :delete, turbo_confirm: t(".confirm_delete", name: item.uuid), bs_toggle: "tooltip", bs_placement: "top", bs_title: t(".delete_hint")}, aria: { label: t(".delete_hint") } do
+                  = icon "trash", class: "icon-sm"

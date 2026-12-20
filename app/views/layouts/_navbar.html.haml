@@ -1,0 +1,25 @@
+#navbar-menu.collapse.navbar-collapse
+  %nav.nav-overflow{"aria-label" => "Primary", "data-bs-toggle" => "nav-overflow"}
+    %ul.navbar-nav
+      %li.nav-item.dropdown{class: (controller_name == 'dashboard' ? 'active' : '')}
+        = link_to member_root_path, class: "nav-link #{(controller_name == 'dashboard' ? 'active' : '')}" do
+          %span.nav-link-icon
+            = icon "home"
+          %span.nav-link-title= t('.dashboard')
+      -%w[organizations projects workspaces state_stores tree_views].each do |item|
+        - active = controller_name == item
+        - active = true if controller_name == 'state_store_items' && item == 'state_stores'
+        %li.nav-item.dropdown{class: (active ? 'active' : '')}
+          = link_to send("member_#{item}_path"), class: "nav-link #{(active ? 'active' : '')}" do
+            %span.nav-link-icon
+              = icon "0kh-#{item}"
+            %span.nav-link-title= t(".#{item}")
+      -# %li.nav-item.dropdown{class: (controller_name == 'searches' ? 'active' : '')}
+      -#   = link_to member_searches_path, class: "nav-link #{(controller_name == 'searches' ? 'active' : '')}" do
+      -#     %span.nav-link-icon
+      -#       = icon "search"
+      -#     %span.nav-link-title= t('.search')
+      - if Current.user.global_role == "admin"
+        %li.nav-item.dropdown{class: (controller_name == 'users' ? 'active' : '')}
+          = link_to admin_users_path, class: "nav-link #{(controller_name == 'users' ? 'active' : '')}" do
+            %span.nav-link-title= t('.admin')

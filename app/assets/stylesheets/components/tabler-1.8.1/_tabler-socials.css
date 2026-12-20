@@ -1,0 +1,220 @@
+/*!
+ * Tabler Socials v1.8.1 (https://tabler.io)
+ * Copyright 2018-2026 The Tabler Authors
+ * Copyright 2018-2026 codecalm.net Paweł Kuna
+ * Licensed under MIT (https://github.com/tabler/tabler/blob/master/LICENSE)
+ */
+.social {
+  --tblr-social-size: 2.5rem;
+  position: relative;
+  display: inline-block;
+  height: var(--tblr-social-size);
+  aspect-ratio: 1;
+  vertical-align: bottom;
+  background: no-repeat center/cover;
+}
+
+.social-app-apple {
+  background-image: url("/social/apple.svg");
+}
+.social-app-apple.social-gray {
+  background-image: url("/social/apple-gray.svg");
+}
+
+.social-app-discord {
+  background-image: url("/social/discord.svg");
+}
+.social-app-discord.social-gray {
+  background-image: url("/social/discord-gray.svg");
+}
+
+.social-app-dribbble {
+  background-image: url("/social/dribbble.svg");
+}
+.social-app-dribbble.social-gray {
+  background-image: url("/social/dribbble-gray.svg");
+}
+
+.social-app-facebook {
+  background-image: url("/social/facebook.svg");
+}
+.social-app-facebook.social-gray {
+  background-image: url("/social/facebook-gray.svg");
+}
+
+.social-app-figma {
+  background-image: url("/social/figma.svg");
+}
+.social-app-figma.social-gray {
+  background-image: url("/social/figma-gray.svg");
+}
+
+.social-app-github {
+  background-image: url("/social/github.svg");
+}
+.social-app-github.social-gray {
+  background-image: url("/social/github-gray.svg");
+}
+
+.social-app-google {
+  background-image: url("/social/google.svg");
+}
+.social-app-google.social-gray {
+  background-image: url("/social/google-gray.svg");
+}
+
+.social-app-instagram {
+  background-image: url("/social/instagram.svg");
+}
+.social-app-instagram.social-gray {
+  background-image: url("/social/instagram-gray.svg");
+}
+
+.social-app-linkedin {
+  background-image: url("/social/linkedin.svg");
+}
+.social-app-linkedin.social-gray {
+  background-image: url("/social/linkedin-gray.svg");
+}
+
+.social-app-medium {
+  background-image: url("/social/medium.svg");
+}
+.social-app-medium.social-gray {
+  background-image: url("/social/medium-gray.svg");
+}
+
+.social-app-meta {
+  background-image: url("/social/meta.svg");
+}
+.social-app-meta.social-gray {
+  background-image: url("/social/meta-gray.svg");
+}
+
+.social-app-metamask {
+  background-image: url("/social/metamask.svg");
+}
+.social-app-metamask.social-gray {
+  background-image: url("/social/metamask-gray.svg");
+}
+
+.social-app-pinterest {
+  background-image: url("/social/pinterest.svg");
+}
+.social-app-pinterest.social-gray {
+  background-image: url("/social/pinterest-gray.svg");
+}
+
+.social-app-reddit {
+  background-image: url("/social/reddit.svg");
+}
+.social-app-reddit.social-gray {
+  background-image: url("/social/reddit-gray.svg");
+}
+
+.social-app-signal {
+  background-image: url("/social/signal.svg");
+}
+.social-app-signal.social-gray {
+  background-image: url("/social/signal-gray.svg");
+}
+
+.social-app-skype {
+  background-image: url("/social/skype.svg");
+}
+.social-app-skype.social-gray {
+  background-image: url("/social/skype-gray.svg");
+}
+
+.social-app-snapchat {
+  background-image: url("/social/snapchat.svg");
+}
+.social-app-snapchat.social-gray {
+  background-image: url("/social/snapchat-gray.svg");
+}
+
+.social-app-spotify {
+  background-image: url("/social/spotify.svg");
+}
+.social-app-spotify.social-gray {
+  background-image: url("/social/spotify-gray.svg");
+}
+
+.social-app-telegram {
+  background-image: url("/social/telegram.svg");
+}
+.social-app-telegram.social-gray {
+  background-image: url("/social/telegram-gray.svg");
+}
+
+.social-app-tiktok {
+  background-image: url("/social/tiktok.svg");
+}
+.social-app-tiktok.social-gray {
+  background-image: url("/social/tiktok-gray.svg");
+}
+
+.social-app-tumblr {
+  background-image: url("/social/tumblr.svg");
+}
+.social-app-tumblr.social-gray {
+  background-image: url("/social/tumblr-gray.svg");
+}
+
+.social-app-twitch {
+  background-image: url("/social/twitch.svg");
+}
+.social-app-twitch.social-gray {
+  background-image: url("/social/twitch-gray.svg");
+}
+
+.social-app-vk {
+  background-image: url("/social/vk.svg");
+}
+.social-app-vk.social-gray {
+  background-image: url("/social/vk-gray.svg");
+}
+
+.social-app-x {
+  background-image: url("/social/x.svg");
+}
+.social-app-x.social-gray {
+  background-image: url("/social/x-gray.svg");
+}
+
+.social-app-youtube {
+  background-image: url("/social/youtube.svg");
+}
+.social-app-youtube.social-gray {
+  background-image: url("/social/youtube-gray.svg");
+}
+
+.social-xxs {
+  --tblr-social-size: 1rem;
+}
+
+.social-xs {
+  --tblr-social-size: 1.25rem;
+}
+
+.social-sm {
+  --tblr-social-size: 2rem;
+}
+
+.social-md {
+  --tblr-social-size: 2.5rem;
+}
+
+.social-lg {
+  --tblr-social-size: 3rem;
+}
+
+.social-xl {
+  --tblr-social-size: 5rem;
+}
+
+.social-2xl {
+  --tblr-social-size: 7rem;
+}
+
+/*# sourceMappingURL=tabler-socials.css.map */

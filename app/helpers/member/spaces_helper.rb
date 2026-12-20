@@ -1,0 +1,2 @@
+module Member::SpacesHelper
+end

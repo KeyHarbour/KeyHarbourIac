@@ -1,0 +1,4 @@
+- id: TrustAsset
+  service_type: monthly
+  credits: 6
+  icon: kh-certificat

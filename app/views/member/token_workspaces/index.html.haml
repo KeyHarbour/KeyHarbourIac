@@ -1,0 +1,36 @@
+.row.g-2.align-items-center
+  .col
+    %h1.page-title
+      = icon '0kh-state_stores'
+      = t('.state_files')
+  .col-auto
+    .btn-list
+      = link_to member_state_store_items_path(workspace_id: @workspace.id, environment_id: @environment), class: "btn btn-sm" do
+        = icon 'arrow-left'
+        = t('.statefile')
+
+
+      = link_to new_member_token_workspace_path(workspace_id: @workspace.id, environment_id: @environment),
+        class: "btn btn-primary btn-sm",
+        data: {turbo_frame: "offcanvas_content" } do
+        = icon 'plus'
+        = t('.token')
+
+.row.row-cards.mt-4
+  .card
+    .list-group.list-group-flush
+      - @items.each do |token|
+        .list-group-item
+          .list-group-item-media
+            %span.avatar{:slot => "media", :style => "background-image: url(./static/avatars/000m.jpg)"}
+          .list-group-item-content
+            .list-group-item-title= token.name
+            .list-group-item-description Expiration: #{l token.expiration, format: :long}
+          .list-group-item-actions
+            = link_to member_token_workspace_path(token), class: "btn btn-action", data: {turbo_method: :delete, turbo_confirm: t(".confirm_delete", name: token.name), bs_toggle: "tooltip", bs_placement: "top", bs_title: t(".delete_hint")}, aria: { label: t(".delete_hint") } do
+              = icon "trash"
+#offcanvasFloating.offcanvas.offcanvas-end.offcanvas-floating.offcanvas-wide{ tabindex: "-1", style: "--tblr-offcanvas-width: 600px; --bs-offcanvas-width: 600px;", data: { controller: "offcanvas" } }
+  = turbo_frame_tag "offcanvas_content", class: "d-flex flex-column h-100 overflow-hidden", data: { offcanvas_target: "frame" } do
+    .offcanvas-body
+      .text-center.py-4
+        .spinner-border.text-primary{:role => "status"}

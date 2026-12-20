@@ -1,0 +1,40 @@
+.row.g-2.align-items-center
+  .col
+    %h1.page-title
+      = icon '0kh-state_stores'
+      = t('.state_files')
+  .col-auto
+    .btn-list
+      = link_to member_state_store_items_path(workspace_id: @workspace.id, environment_id: @environment), class: "btn btn-sm" do
+        = icon 'arrow-left'
+        = t('.statefile')
+
+      = link_to member_token_workspaces_path(workspace_id: @workspace.id, environment_id: @environment),
+        class: "btn btn-primary btn-sm" do
+        = icon '0kh-tokens'
+        = t('.tokens')
+
+.row.row-cards.mt-4
+  .banner.banner-danger.banner-lt.banner-start
+    = icon "alert-triangle"
+    = t('.you_can_read_only_one_time')
+
+  .card.h-100.mb-4
+    .card-body
+      %h2.card-title Backend file
+      %p.card-subtitle
+        replace backend in your tf project
+        %code backend.tf
+        please do not add this file with token into your git repo, the file should be create dynamically at run time
+      .code-block
+        .code-block-header
+          %span.code-block-title backend.tf
+          %span.code-block-lang HCL
+          %button.code-block-copy{"aria-label" => "Copy code", "data-bs-text" => @workspace.tf_backend_code(@environment.name, @token), "data-bs-toggle" => "clipboard", :type => "button"}
+            = icon "copy", class: "icon clipboard-label"
+            = icon "check", class: "icon clipboard-feedback"
+        %pre.bg-dark.text-white
+          %code
+            %span.code-line
+              :preserve
+                #{@workspace.tf_backend_code(@environment.name, @token)}

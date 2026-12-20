@@ -1,0 +1,32 @@
+.row.g-2.align-items-center.mb-4
+  .col
+    %h1.page-title
+      = icon "0kh-workspaces"
+      = t('.create_workspaces')
+  .col-auto.ms-auto.d-print-none
+.col-12
+  = simple_form_for @item, url: workspace_member_wizard_path, html: {class: "card"}, wrapper: "horizontal_form"  do |f|
+    = render partial: "steps", locals: {target: 'workspace'}
+    .card-body
+      .mt-2
+        = render partial: "form_error", locals: { form_table: @item }
+      .mt-3
+        = f.input :organization, disabled: true, input_html: { value: @organization.name }
+      .mt-3
+        .row.mb-3.string.optional.disabled.workspace_organization
+          %label.col-sm-3.col-form-label.string.optional.disabled{:for => "workspace_organization"}= t('.environments')
+          .col-sm-9
+            .badge-list.mt-3
+              - @organization.environments.map(&:name).each do |env|
+                %span.badge.badge-outline.fw-normal.bg-teal-lt.badge-pill= env
+      .mt-3
+        = f.input :project, disabled: true, input_html: { value: @project.name }
+      .mt-3
+        = f.input :name, label: t('.workspace_name')
+      .mt-3
+        = f.input :description, input_html: { style: 'height: 100px;' }
+
+    .card-footer.text-end
+      .d-flex
+        %a.btn.btn-link{:href => back_path} Cancel
+        %button.btn.btn-primary.ms-auto{:type => "submit"}=  t('globals.save')

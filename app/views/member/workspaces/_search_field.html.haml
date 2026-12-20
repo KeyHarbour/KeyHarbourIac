@@ -1,0 +1,5 @@
+
+%div
+  .mt-3
+    = f.input :name, required: false
+    = f.association :project, collection: Current.projects.all

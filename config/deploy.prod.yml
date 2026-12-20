@@ -1,0 +1,41 @@
+servers:
+  web:
+    hosts:
+      - <%= ENV.fetch("SERVER_IP") %>
+boot:
+  wait: 60
+
+proxy:
+  ssl: true
+  host: <%= ENV.fetch("DOMAIN_NAME") %>
+  app_port: 8080
+
+accessories:
+  db:
+    image: postgres:18
+    host: <%= ENV.fetch("SERVER_IP") %>
+    port: "127.0.0.1:5436:5432"
+    env:
+      secret:
+        - POSTGRES_PASSWORD
+      clear:
+        DB_HOST: db-postgres
+        POSTGRES_DB: <%= ENV.fetch("POSTGRES_DB", "keyharbour_iac_production") %>
+        POSTGRES_USER: <%= ENV.fetch("POSTGRES_USER", "keyharbour_iac") %>
+    volumes:
+      - prod-keyharbour_iac_db:/var/lib/postgresql
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.54
+    roles:
+      - web
+    port: "127.0.0.1:7706:7700"
+    env:
+      clear:
+        MEILI_ENV: production
+        MEILI_NO_ANALYTICS: "true"
+        MEILI_UPGRADE_DB: "true"
+      secret:
+        - MEILI_MASTER_KEY
+    volumes:
+      - prod-keyharbour_iac_meilisearch:/meili_data

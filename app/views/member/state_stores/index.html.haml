@@ -1,0 +1,81 @@
+
+.row.g-2.align-items-center.mb-4
+  .col
+    %h1.page-title
+      = icon '0kh-state_stores'
+      = t('.state_stores')
+
+  .col-auto
+    .btn-list
+      -# = link_to search_member_projects_path(project: @item.slice(:name, :description, :status, :organization_id)),
+      -#   class: "btn",
+      -#   data: {turbo_frame: "offcanvas_content" } do
+      -#   = icon 'search'
+      -#   = t('.search')
+
+      -# = link_to new_member_state_store_path,
+      -#   class: "btn btn-primary",
+      -#   data: {turbo_frame: "offcanvas_content" } do
+      -#   = icon 'plus'
+      -#   = t('.state_store')
+
+      = link_to organization_member_wizard_path,
+        class: "btn btn-primary btn-sm" do
+        = icon 'plus'
+        = t('.state_store')
+
+
+.page-body
+  .container-xl
+    .row.g-4
+      = render partial: "form_search"
+      .col-md-9
+        .row.row-cards
+          .space-y
+            - @items.each do |item|
+              .card
+                .row.g-0
+                  .col-auto
+                    .card-body
+                  .col
+                    .card-body.ps-0
+                      .row.align-items-center
+                        .col-md
+                          = link_to member_state_store_items_path(workspace_id: item.workspace.id, environment_id: item.environment.id) do
+                            .list-inline.list-inline-dots.mb-0.text-secondary.d-none.d-sm-flex.align-items-center
+                              .list-inline-item.d-inline-flex.align-items-center.gap-1.text-primary
+                                = icon "0kh-organizations", class: "icon-xs"
+                                = item.organization.name
+                              .list-inline-item.d-inline-flex.align-items-center.gap-1.text-primary
+                                = icon "0kh-projects", class: "icon-xs"
+                                = item.project.name
+                              .list-inline-item
+                                %h2.h3.mb-0.d-inline-flex.align-items-center.gap-1.text-reset.text-primary
+                                  = icon "0kh-workspaces", class: "icon-xs"
+                                  = item.workspace.name
+                        .col-md-auto.d-flex.align-items-center
+                          .badges-list
+                            %span.badge.badge-outline.fw-normal.bg-teal-lt.badge-pill= item.environment.name
+
+                      .row
+                        .col-md
+                        .col-md-auto
+                          .badge-list.mt-3
+                            .badge
+                              = t('.versions')
+                              %span.badge.bg-red.text-red-fg.ms-2= item.workspace.state_stores.where(environment: item.environment).count
+                            .badge
+                              = t('.last_update')
+                              %span.badge.bg-yellow.text-yellow-fg.ms-2= l item.workspace.state_stores.where(environment: item.environment).order(published_at: :desc).first.published_at, format: :long
+                            .badge
+                              = t('.resources')
+                              %span.badge.bg-green.text-red-fg.ms-2= item.workspace.state_stores.where(environment: item.environment).order(published_at: :desc).first.instances_count
+
+            .row.row-cards.mt-4
+              .col-12.d-flex.justify-content-center
+                != @pagy.series_nav((:bootstrap))
+#offcanvasFloating.offcanvas.offcanvas-end.offcanvas-floating.offcanvas-wide{ tabindex: "-1", style: "--tblr-offcanvas-width: 600px; --bs-offcanvas-width: 600px;", data: { controller: "offcanvas" } }
+  = turbo_frame_tag "offcanvas_content", class: "d-flex flex-column h-100 overflow-hidden", data: { offcanvas_target: "frame" } do
+    .offcanvas-body
+      .text-center.py-4
+        .spinner-border.text-primary{:role => "status"}

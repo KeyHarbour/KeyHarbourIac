@@ -1,0 +1,2 @@
+= turbo_frame_tag "offcanvas_content", class: "d-flex flex-column h-100 overflow-hidden" do
+  = render partial: 'canvas_form', locals: {item: @items, form_url: [:member, @item], title: t('.title'), sub_title:  t('.sub_title')}

@@ -1,0 +1,7 @@
+.nested-fields.row.g-2.mb-2.align-items-start{ data: { new_record: f.object.new_record?.to_s } }
+  .col
+    = f.input :name, label: false, placeholder: "Nom de l'environnement (ex: Production)", wrapper_html: { class: "mb-0" }
+  .col-auto
+    = f.hidden_field :_destroy
+    %button.btn.btn-icon.btn-outline-danger{ type: "button", data: { action: "nested-form#remove" }, title: "Supprimer" }
+      = icon 'trash'

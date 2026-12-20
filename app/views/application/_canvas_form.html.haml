@@ -1,0 +1,19 @@
+-# locals: (partial: "fields", title:, sub_title:, item:, form_url:)
+= turbo_frame_tag "offcanvas_content", class: "d-flex flex-column h-100 overflow-hidden" do
+  .offcanvas-header
+    %h2.offcanvas-title= title
+    %button.btn-close{ type: "button", data: { bs_dismiss: "offcanvas" }, aria: { label: "Close" } }
+
+  .offcanvas-body.p-0.d-flex.flex-column.overflow-hidden
+    = simple_form_for @item, url: form_url, html: { class: "card card-borderless d-flex flex-column flex-grow-1 overflow-hidden mb-0" }, wrapper: "vertical_form" do |f|
+      -# Zone défilante au milieu
+      .card-body.flex-grow-1.overflow-y-auto
+        .mt-2
+          = render partial: "form_error", locals: { form_table: @item }
+          = render partial: partial, locals: { f: f }
+
+      -# Footer fixé tout en bas
+      .p-3.border-top.bg-body-tertiary.mt-auto
+        .d-flex.justify-content-between
+          %button.btn.btn-link{ type: "button", data: { bs_dismiss: "offcanvas" } } Cancel
+          %button.btn.btn-primary{ type: "submit" }= t('globals.save')
