@@ -1,3 +1,11 @@
+## v0.2.7 (2026-12-22)
+
+### Bug Fixes
+* Update Gemfile (2edf44a)
+* Adding translation (b7ab7e2)
+
+---
+
 ## v0.2.6 (2026-12-22)
 
 ### Bug Fixes
