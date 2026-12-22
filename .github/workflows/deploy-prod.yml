@@ -222,4 +222,4 @@ jobs:
           ruby -e 'abort("❌ KAMAL_REGISTRY_PASSWORD missing for Ruby process") unless ENV["KAMAL_REGISTRY_PASSWORD"]; puts "✅ KAMAL_REGISTRY_PASSWORD present for Ruby process"'
 
       - name: Deploy with Kamal
-        run: kamal deploy -v -d prod
+        run: kamal proxy reboot && kamal deploy -v -d prod
