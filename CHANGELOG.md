@@ -1,0 +1,22 @@
+## v0.2.0 (2026-12-22)
+
+### Features
+* Add github template (8ba9cc4)
+
+### Bug Fixes
+* Add private key (6bdcee4)
+* fake test (4ccc93b)
+* fake test (5f7ce09)
+* brakeman & linter (47e8c19)
+* first commit setup (6f3dcc4)
+
+### Maintenance
+* Adding coverage [skip ci] (c860742)
+* Adding coverage [skip ci] (a9c6362)
+* Adding coverage [skip ci] (5e6d791)
+* Update Kamal (c762307)
+* Update Kamal (542e15a)
+* Update Kamal (421fc84)
+
+---
+
