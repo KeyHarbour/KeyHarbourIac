@@ -91,10 +91,6 @@ RSpec.configure do |config|
   # as the one that triggered the failure.
   Kernel.srand config.seed
 =end
-  config.before(:each) do
-    allow(KeyHarbour).to receive(:multi_account?).and_return(true)
-    allow(KeyHarbour).to receive(:multi_org?).and_return(true)
-  end
 end
 
 require 'simplecov'
