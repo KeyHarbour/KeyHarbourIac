@@ -1,48 +1,25 @@
 {
   "ignored_warnings": [
     {
-      "warning_type": "File Access",
-      "warning_code": 16,
-      "fingerprint": "262325917a5016f0b6289302f09f0963130bf8e7e5db8f3c4f634bd4084c7ca7",
-      "check_name": "FileAccess",
-      "message": "Model attribute used in file name",
-      "file": "app/jobs/ssl_screenshot_job.rb",
-      "line": 42,
-      "link": "https://brakemanscanner.org/docs/warning_types/file_access/",
-      "code": "File.open(Tempfile.new([\"screenshot-#{Ssl.find_by(:id => ssl_id).id}\", \".webp\"]).path)",
+      "warning_type": "Remote Code Execution",
+      "warning_code": 25,
+      "fingerprint": "7833d2debe7c5e34556c18b99d83e3b59a3b6eb015323bc4df6af568f0040629",
+      "check_name": "Deserialize",
+      "message": "Use of `Marshal.load` may be dangerous",
+      "file": "app/models/state_store.rb",
+      "line": 148,
+      "link": "https://brakemanscanner.org/docs/warning_types/unsafe_deserialization",
+      "code": "Marshal.load(Marshal.dump(obj))",
       "render_path": null,
       "location": {
         "type": "method",
-        "class": "SslScreenshotJob",
-        "method": "perform"
+        "class": "StateStore",
+        "method": "deep_copy"
       },
-      "user_input": "Ssl.find_by(:id => ssl_id)",
+      "user_input": null,
       "confidence": "Weak",
       "cwe_id": [
-        22
-      ],
-      "note": ""
-    },
-    {
-      "warning_type": "File Access",
-      "warning_code": 16,
-      "fingerprint": "72b0a5f71365d8944183af8390c6b13c0e7a85d6b1d3f753a913c6fba7e2d0ab",
-      "check_name": "FileAccess",
-      "message": "Model attribute used in file name",
-      "file": "app/jobs/domain_screenshot_job.rb",
-      "line": 42,
-      "link": "https://brakemanscanner.org/docs/warning_types/file_access/",
-      "code": "File.open(Tempfile.new([\"screenshot-#{Domain.find_by(:id => domain_id).id}\", \".webp\"]).path)",
-      "render_path": null,
-      "location": {
-        "type": "method",
-        "class": "DomainScreenshotJob",
-        "method": "perform"
-      },
-      "user_input": "Domain.find_by(:id => domain_id)",
-      "confidence": "Weak",
-      "cwe_id": [
-        22
+        502
       ],
       "note": ""
     }
