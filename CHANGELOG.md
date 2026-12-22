@@ -1,3 +1,10 @@
+## v0.2.3 (2026-12-22)
+
+### Maintenance
+* Update meilisearch (2682024)
+
+---
+
 ## v0.2.2 (2026-12-22)
 
 ### Maintenance
