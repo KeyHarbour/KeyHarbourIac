@@ -1,8 +1,17 @@
 class Member::TokenWorkspacesController < ApplicationController
-  before_action :set_items, except: [ :create, :show, :destroy]
+  before_action :set_items, except: %i[ create show destroy ]
+  before_action :display_token, only: %i[ index ]
+
+  def display_token
+    if session[:display_token]
+      @item = TokenWorkspace.find(session[:display_token]["token_workspace_id"])
+      redirect_to member_token_workspace_path(@item)
+    end
+  end
 
   def show
-    @item = TokenWorkspace.find(params[:id])
+    @item = TokenWorkspace.find(session[:display_token]["token_workspace_id"])
+    session[:display_token] = nil
     @workspace = @item.workspace
     @environment = @item.environment
     @token = @item.generate_token_for(:statefile)
@@ -20,12 +29,13 @@ class Member::TokenWorkspacesController < ApplicationController
     if @item.save
 
       session[:display_token] = {
-        workspace_id: @item.workspace_id,
-        environment_id: @item.environment_id
+        workspace_id: @item.scopable_id,
+        environment_id: @item.environment_id,
+        token_workspace_id: @item.id
       }
       respond_to do |format|
         format.turbo_stream do
-          redirect_to member_token_workspace_path(@item), status: :see_other, notice: t(".updated")
+          render turbo_stream: turbo_stream.action(:refresh, "")
         end
         format.html { redirect_to member_token_workspace_path(@item), notice: "#{datum_name.capitalize} #{t('globals.created')}." }
       end

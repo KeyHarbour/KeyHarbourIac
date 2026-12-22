@@ -1,4 +1,4 @@
-- id: TrustAsset
-  service_type: monthly
-  credits: 6
-  icon: kh-certificat
+- id: Statefile
+  service_type: query
+  credits: 1
+  icon: kh-terraform

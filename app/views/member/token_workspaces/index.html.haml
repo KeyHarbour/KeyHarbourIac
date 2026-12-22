@@ -21,8 +21,6 @@
     .list-group.list-group-flush
       - @items.each do |token|
         .list-group-item
-          .list-group-item-media
-            %span.avatar{:slot => "media", :style => "background-image: url(./static/avatars/000m.jpg)"}
           .list-group-item-content
             .list-group-item-title= token.name
             .list-group-item-description Expiration: #{l token.expiration, format: :long}

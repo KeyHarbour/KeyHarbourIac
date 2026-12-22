@@ -92,7 +92,7 @@ class StateStore < Statefile
   end
 
   # Nombre total d'instances déployées (prend en compte count / for_each)
-  def instances_count(resource=nil)
+  def instances_count(resource = nil)
     Array(resource || resources).sum do |resource|
       Array(resource["instances"]).size
     end

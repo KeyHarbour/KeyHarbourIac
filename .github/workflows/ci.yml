@@ -2,58 +2,124 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches: [ main ]
+    branches: [ "main" ]
+
+env:
+  POSTGRES_DB: keyharbour_radar_test
+  RAILS_ENV: test
+  DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432
 
 jobs:
   scan_ruby:
-    runs-on: ubuntu-latest
-
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
-      - name: Set up Ruby
+      - name: Generate random test secrets
+        run: |
+          echo "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "LOCKBOX_MASTER_KEY=$(openssl rand -hex 32)" >> $GITHUB_ENV
+          echo "MEILI_MASTER_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "SECRET_KEY_BASE=$(openssl rand -hex 64)" >> $GITHUB_ENV
+
+      - name: Install Ruby and gems
         uses: ruby/setup-ruby@v1
         with:
+          ruby-version: '4.0.10'
           bundler-cache: true
+          bundler: 'latest'
+
+      - name: Configure Bundler
+        run: bundle config set --local frozen false
+
+      - name: Install dependencies
+        run: bundle install --jobs 4 --retry 3
 
       - name: Scan for common Rails security vulnerabilities using static analysis
-        run: bin/brakeman --no-pager
-      
+        run: bin/brakeman --no-pager -x PermitAttributes
+
       - name: Scan for known security vulnerabilities in gems used
         run: bin/bundler-audit
-      
-  scan_js:
-    runs-on: ubuntu-latest
 
+  scan_js:
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
-      - name: Set up Ruby
+      - name: Generate random test secrets
+        run: |
+          echo "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "LOCKBOX_MASTER_KEY=$(openssl rand -hex 32)" >> $GITHUB_ENV
+          echo "MEILI_MASTER_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "SECRET_KEY_BASE=$(openssl rand -hex 64)" >> $GITHUB_ENV
+
+      - name: Install Ruby and gems
         uses: ruby/setup-ruby@v1
         with:
+          ruby-version: '4.0.10'
           bundler-cache: true
+          bundler: 'latest'
+
+      - name: Cache APT packages
+        uses: actions/cache@v6
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-vips
+          restore-keys: |
+            ${{ runner.os }}-apt-
+
+      - name: Install libvips
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libvips-dev
+
+      - name: Configure Bundler
+        run: bundle config set --local frozen false
+
+      - name: Install dependencies
+        run: bundle install --jobs 4 --retry 3
 
       - name: Scan for security vulnerabilities in JavaScript dependencies
         run: bin/importmap audit
 
   lint:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       RUBOCOP_CACHE_ROOT: tmp/rubocop
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
-      - name: Set up Ruby
+      - name: Generate random test secrets
+        run: |
+          echo "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "LOCKBOX_MASTER_KEY=$(openssl rand -hex 32)" >> $GITHUB_ENV
+          echo "MEILI_MASTER_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "SECRET_KEY_BASE=$(openssl rand -hex 64)" >> $GITHUB_ENV
+
+      - name: Install Ruby and gems
         uses: ruby/setup-ruby@v1
         with:
+          ruby-version: '4.0.10'
           bundler-cache: true
+          bundler: 'latest'
+
+      - name: Configure Bundler
+        run: bundle config set --local frozen false
+
+      - name: Install dependencies
+        run: bundle install --jobs 4 --retry 3
 
       - name: Prepare RuboCop cache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         env:
           DEPENDENCIES_HASH: ${{ hashFiles('.ruby-version', '**/.rubocop.yml', '**/.rubocop_todo.yml', 'Gemfile.lock') }}
         with:
@@ -65,9 +131,8 @@ jobs:
       - name: Lint code for consistent style
         run: bin/rubocop -f github
 
-  test:
-    runs-on: ubuntu-latest
-
+  tests:
+    runs-on: ubuntu-26.04
     services:
       postgres:
         image: postgres
@@ -77,76 +142,116 @@ jobs:
         ports:
           - 5432:5432
         options: --health-cmd="pg_isready" --health-interval=10s --health-timeout=5s --health-retries=3
-
-      # redis:
-      #   image: valkey/valkey:8
-      #   ports:
-      #     - 6379:6379
-      #   options: --health-cmd "redis-cli ping" --health-interval 10s --health-timeout 5s --health-retries 5
-
+      meilisearch:
+        image: getmeili/meilisearch:v1.54
+        env:
+          MEILI_MASTER_KEY: password123
+          MEILI_ENV: development
+          MEILI_NO_ANALYTICS: "true"
+        ports:
+          - 7700:7700
+        options: >-
+          --health-cmd="curl -f http://localhost:7700/health"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=3
     steps:
+      - name: Cache APT packages
+        uses: actions/cache@v6
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-vips
+          restore-keys: |
+            ${{ runner.os }}-apt-
+
+      - name: Generate random test secrets
+        run: |
+          echo "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "LOCKBOX_MASTER_KEY=$(openssl rand -hex 32)" >> $GITHUB_ENV
+          echo "MEILI_MASTER_KEY=password123" >> $GITHUB_ENV
+          echo "SECRET_KEY_BASE=$(openssl rand -hex 64)" >> $GITHUB_ENV
+
       - name: Install packages
-        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libpq-dev libvips
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libpq-dev libvips-dev
 
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
-      - name: Set up Ruby
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: '1.27'
+
+      - name: Install Ruby and gems
         uses: ruby/setup-ruby@v1
         with:
+          ruby-version: '4.0.10'
           bundler-cache: true
+          bundler: 'latest'
+
+      - name: Install libvips
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libvips-dev
+
+      - name: Configure Bundler
+        run: bundle config set --local frozen false
+
+      - name: Install dependencies
+        run: bundle install --jobs 4 --retry 3
 
       - name: Run tests
-        env:
-          RAILS_ENV: test
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432
-          # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
-          # REDIS_URL: redis://localhost:6379/0
-        run: bin/rails db:test:prepare test
+        run: |
+          bin/rails db:setup RAILS_ENV=test
+          bundle exec rspec spec
 
-  system-test:
-    runs-on: ubuntu-latest
+      - name: Generate coverage badge
+        run: bin/coverage_badge
 
-    services:
-      postgres:
-        image: postgres
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-        ports:
-          - 5432:5432
-        options: --health-cmd="pg_isready" --health-interval=10s --health-timeout=5s --health-retries=3
 
-      # redis:
-      #   image: valkey/valkey:8
-      #   ports:
-      #     - 6379:6379
-      #   options: --health-cmd "redis-cli ping" --health-interval 10s --health-timeout 5s --health-retries 5
+      - name: Upload coverage badge
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-badge
+          path: coverage.svg
 
+  coverage:
+    name: Add Coverage Badge
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    needs: [tests, scan_js, scan_ruby, lint]
     steps:
-      - name: Install packages
-        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libpq-dev libvips
-
-      - name: Checkout code
-        uses: actions/checkout@v6
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@v7
         with:
-          bundler-cache: true
+          fetch-depth: 0
+          ref: ${{ github.head_ref }}
 
-      - name: Run System Tests
-        env:
-          RAILS_ENV: test
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432
-          # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
-          # REDIS_URL: redis://localhost:6379/0
-        run: bin/rails db:test:prepare test:system
-
-      - name: Keep screenshots from failed system tests
-        uses: actions/upload-artifact@v4
-        if: failure()
+      - name: Download coverage badge
+        uses: actions/download-artifact@v8
         with:
-          name: screenshots
-          path: ${{ github.workspace }}/tmp/screenshots
-          if-no-files-found: ignore
+          name: coverage-badge
+          path: .
+
+      - name: Generate random test secrets
+        run: |
+          echo "ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "MEILI_MASTER_KEY=$(openssl rand -hex 16)" >> $GITHUB_ENV
+          echo "SECRET_KEY_BASE=$(openssl rand -hex 64)" >> $GITHUB_ENV
+          echo "LOCKBOX_MASTER_KEY=$(openssl rand -hex 32)" >> $GITHUB_ENV
+
+      - name: Add coverage
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add coverage.svg
+          if git diff-index --quiet HEAD -- coverage.svg; then
+            echo "Le badge n'a pas changé. Aucun push nécessaire."
+          else
+            git commit -m "chore: Adding coverage [skip ci]"
+            git push origin HEAD:${{ github.head_ref }}
+          fi

@@ -1,0 +1,199 @@
+
+name: Deploy to Prod
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  KAMAL_VERSION: ${{ vars.KAMAL_VERSION }}
+  KAMAL_REGISTRY_USERNAME: ${{ github.actor || 'keyharbour' }}
+  KAMAL_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+  RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
+  POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+  POSTGRES_DB: ${{ vars.POSTGRES_DB }}
+  POSTGRES_PORT: ${{ vars.POSTGRES_PORT }}
+  DB_HOST: ${{ vars.DB_HOST }}
+  GITHUB_ACTOR: ${{ github.actor }}
+  POSTGRES_USER: ${{ vars.POSTGRES_USER }}
+  ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY: ${{ secrets.ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY }}
+  ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY: ${{ secrets.ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY }}
+  ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT: ${{ secrets.ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT }}
+  HOST: ${{ vars.HOST }}
+  NEWRELIC_LICENSE: ${{ secrets.NEWRELIC_LICENSE }}
+  GOOGLE_SECRET: ${{ secrets.GOOGLE_SECRET }}
+  GOOGLE_ID: ${{ vars.GOOGLE_ID }}
+  MAILER_USERNAME: ${{ vars.MAILER_USERNAME }}
+  MAILER_PASSWORD: ${{ secrets.MAILER_PASSWORD }}
+  MAILER_PORT: ${{ vars.MAILER_PORT }}
+  MAILER_ADDRESS: ${{ vars.MAILER_ADDRESS }}
+  MEILISEARCH_HOST: ${{ vars.MEILISEARCH_HOST }}
+  MEILI_MASTER_KEY: ${{ secrets.MEILI_MASTER_KEY }}
+  STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+  STRIPE_PUBLISHABLE_KEY: ${{ vars.STRIPE_PUBLISHABLE_KEY }}
+  OAUTH_GITHUB_CLIENT_ID: ${{ vars.OAUTH_GITHUB_CLIENT_ID }}
+  OAUTH_GITHUB_CLIENT_SECRET: ${{ secrets.OAUTH_GITHUB_CLIENT_SECRET }}
+  DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
+  SERVER_IP: ${{ vars.SERVER_IP }}
+  LOCKBOX_MASTER_KEY: ${{ secrets.LOCKBOX_MASTER_KEY }}
+
+jobs:
+  get_tag:
+    name: Fetching Version Tag
+    runs-on: ubuntu-26.04
+    outputs:
+      version: ${{ steps.step_version.outputs.version }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Auto-increment Version and Tag
+        id: step_version
+        run: |
+          bin/release.rb
+          VERSION=$(cat VERSION | tr -d '[:space:]')
+
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add VERSION
+          git add CHANGELOG.md
+          git commit -m "skip: bump version to $VERSION [skip ci]"
+          git push origin main
+          git tag -a "v$VERSION" -m "Release v$VERSION"
+          git push origin "v$VERSION"
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+  deploy_accessories:
+    name: Deploy Accessories with Kamal
+    needs: [get_tag]
+    runs-on: ubuntu-26.04
+    environment: prod
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: v${{ needs.get_tag.outputs.version }}
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.KAMAL_SSH_PRIVATE_KEY_BASE64 }}" | base64 -d > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          # Configure SSH to auto-accept host keys
+          echo "Host *" > ~/.ssh/config
+          echo "  StrictHostKeyChecking no" >> ~/.ssh/config
+          echo "  UserKnownHostsFile /dev/null" >> ~/.ssh/config
+
+          eval "$(ssh-agent -s)"
+          ssh-add ~/.ssh/deploy_key
+          echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> $GITHUB_ENV
+          echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> $GITHUB_ENV
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Install Kamal
+        run: gem install kamal -v "$KAMAL_VERSION" --no-document
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ env.KAMAL_REGISTRY_USERNAME }}
+          password: ${{ env.KAMAL_REGISTRY_PASSWORD }}
+
+      - name: Verify secret available to Ruby
+        run: |
+          ruby -e 'abort("❌ KAMAL_REGISTRY_PASSWORD missing for Ruby process") unless ENV["KAMAL_REGISTRY_PASSWORD"]; puts "✅ KAMAL_REGISTRY_PASSWORD present for Ruby process"'
+
+      - name: Boot database accessory (if not running)
+        run: kamal accessory upgrade db -y -d prod
+
+      - name: Boot meilisearch accessory (if not running)
+        run: kamal accessory upgrade meilisearch -d prod -y
+
+  deploy:
+    name: Build & Deploy with Kamal
+    needs: [deploy_accessories, get_tag]
+    runs-on: ubuntu-26.04
+    environment: prod
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          ref: v${{ needs.get_tag.outputs.version }}
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.KAMAL_SSH_PRIVATE_KEY_BASE64 }}" | base64 -d > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          # Configure SSH to auto-accept host keys
+          echo "Host *" > ~/.ssh/config
+          echo "  StrictHostKeyChecking no" >> ~/.ssh/config
+          echo "  UserKnownHostsFile /dev/null" >> ~/.ssh/config
+
+          eval "$(ssh-agent -s)"
+          ssh-add ~/.ssh/deploy_key
+          echo "SSH_AUTH_SOCK=$SSH_AUTH_SOCK" >> $GITHUB_ENV
+          echo "SSH_AGENT_PID=$SSH_AGENT_PID" >> $GITHUB_ENV
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Install Kamal
+        run: gem install kamal -v "$KAMAL_VERSION" --no-document
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ env.KAMAL_REGISTRY_USERNAME }}
+          password: ${{ env.KAMAL_REGISTRY_PASSWORD }}
+
+      - name: Backup database before upgrade (if exists)
+        continue-on-error: true
+        run: |
+          # Check if database container exists before backing up
+          if ssh deploy@$HOST "docker ps -a | grep -q key_harbour_ee-db"; then
+            echo "Database container found, creating backup..."
+            ssh deploy@$HOST "docker exec -e PGPASSWORD='$POSTGRES_PASSWORD' key_harbour_ee-db pg_dump -U $POSTGRES_USER $POSTGRES_DB --no-owner" > backup_before_upgrade_${{ needs.get_tag.outputs.version }}.sql
+            echo "Backup completed successfully"
+          else
+            echo "Database container does not exist, skipping backup"
+            touch backup_before_upgrade_${{ needs.get_tag.outputs.version }}.sql
+          fi
+
+      - name: Upload DB Backup as Artifact (if created)
+        if: success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: db-backup-prod-${{ needs.get_tag.outputs.version }}
+          path: backup_before_upgrade_${{ needs.get_tag.outputs.version }}.sql
+          retention-days: 30
+
+      - name: Verify secret available to Ruby
+        run: |
+          ruby -e 'abort("❌ KAMAL_REGISTRY_PASSWORD missing for Ruby process") unless ENV["KAMAL_REGISTRY_PASSWORD"]; puts "✅ KAMAL_REGISTRY_PASSWORD present for Ruby process"'
+
+      - name: Deploy with Kamal
+        run: kamal deploy -v -d prod
