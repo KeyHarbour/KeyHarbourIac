@@ -1,3 +1,10 @@
+## v0.2.4 (2026-12-22)
+
+### Bug Fixes
+* Force yes for kamal update (94e595f)
+
+---
+
 ## v0.2.3 (2026-12-22)
 
 ### Maintenance
