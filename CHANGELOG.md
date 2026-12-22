@@ -1,3 +1,10 @@
+## v0.2.2 (2026-12-22)
+
+### Maintenance
+* Update meilisearch (6b6d1a2)
+
+---
+
 ## v0.2.1 (2026-12-22)
 
 ### Maintenance
