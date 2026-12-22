@@ -29,7 +29,7 @@ accessories:
     image: getmeili/meilisearch:v1.60.2
     roles:
       - web
-    port: "127.0.0.1:7706:7700"
+    port: "127.0.0.1:7707:7700"
     env:
       clear:
         MEILI_ENV: production
