@@ -48,7 +48,7 @@ class Member::ProjectsController < Member::MemberController
     params.expect(project: [
       :name,
       :description,
-      :organization_id,
+      :organization_id
     ])
   end
 end

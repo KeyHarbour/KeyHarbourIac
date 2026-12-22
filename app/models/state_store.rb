@@ -62,7 +62,7 @@ class StateStore < Statefile
 
   def redact_terraform_state(resource_or_state, mask: "[REDACTED]")
     data = deep_copy(resource_or_state)
-    excluded_keys = %w[mode  type name provider]
+    excluded_keys = %w[mode type name provider]
     data = data.except(*excluded_keys)
     return data unless data.is_a?(Hash)
 
