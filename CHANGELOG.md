@@ -1,3 +1,11 @@
+## v0.2.8 (2026-12-22)
+
+### Bug Fixes
+* Adding DBSEED (ac0ee30)
+* Removing Kamal update (62c1bb2)
+
+---
+
 ## v0.2.7 (2026-12-22)
 
 ### Bug Fixes
