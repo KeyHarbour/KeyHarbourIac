@@ -14,7 +14,7 @@ accessories:
   db:
     image: postgres:18
     host: <%= ENV.fetch("SERVER_IP") %>
-    port: "127.0.0.1:5436:5432"
+    port: "127.0.0.1:5437:5432"
     env:
       secret:
         - POSTGRES_PASSWORD
@@ -26,7 +26,7 @@ accessories:
       - prod-keyharbour_iac_db:/var/lib/postgresql
 
   meilisearch:
-    image: getmeili/meilisearch:v1.54
+    image: getmeili/meilisearch:v1.60.2
     roles:
       - web
     port: "127.0.0.1:7706:7700"
