@@ -7,14 +7,14 @@
       .col-2
         %ol.progress-steps
           %li.progress-steps-item.bg-primary{"aria-current" => "step"}
-            %span.visually-hidden Step 1
+            %span.visually-hidden= t('.step1')
           %li.progress-steps-item
-            %span.visually-hidden Step 2
+            %span.visually-hidden= t('.step2')
       .col.text-end
 
 .container.container-tight
   .page-header.mt-4
-    %h1.page-title Let's set up your account
+    %h1.page-title= t('.let_setupup_account')
   = simple_form_for @item, url: [:member, @item] do |f|
     .card.mt-5
       .card-body{ "data-controller" => "location"}
@@ -33,4 +33,4 @@
           input_html: { data: { location_target: "province" } }
     .btn-list.justify-content-between.mt-4
       .col.text-end
-        %button.btn.btn-primary{:type => "submit"} Continue
+        %button.btn.btn-primary{:type => "submit"}= t('.continue')

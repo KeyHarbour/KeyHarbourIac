@@ -13,28 +13,12 @@
         class: "btn btn-primary btn-sm" do
         = icon '0kh-tokens'
         = t('.tokens')
--# .card.h-100.mb-4
--#   .card-body
--#     %h2.card-title Backend file
--#     %p.card-subtitle
--#       replace backend in your tf project
--#       %code backend.tf
--#       please do not add this file with token into your git repo, the file should be create dynamically at run time
--#     .code-block
--#       %button.code-block-copy{"aria-label" => "Copy code", "data-bs-text" => @workspace.tf_backend_code(@environment.name,'YOUR TOKEN'), "data-bs-toggle" => "clipboard", :type => "button"}
--#         = icon "copy", class: "icon clipboard-label"
--#         = icon "check", class: "icon clipboard-feedback"
--#       %pre.bg-dark.text-white
--#         %code
--#           %span.code-line
--#             :preserve
--#               #{@workspace.tf_backend_code(@environment.name, 'YOUR TOKEN')}
 .row.row-cards
   .col-lg-12
     .card
       .card-header
         %div
-          %h2.card-title Statefiles
+          %h2.card-title= t('.statefiles')
           %p.card-subtitle
             #{@workspace.name}
             = succeed "." do

@@ -1,0 +1,286 @@
+---
+fr:
+  activerecord:
+    attributes:
+      account:
+        country_code: Pays
+        first_name: Prénom
+        last_name: Nom de famille
+        name: Nom
+        province_code: Province ou État
+      organization:
+        environment_names: Noms des environnements
+        name: Nom
+      project:
+        name: Nom
+        organization: Organisation
+      state_store:
+        environment_ids: Environnements
+        organization_id: Organisation
+        project_id: Projet
+        workspace: Espace de travail
+        workspace_id: Espace de travail
+      token_workspace:
+        environment_id: Environnement
+        expiration: Date d'expiration
+        name: Nom
+      user:
+        email_address: Adresse courriel
+        password: Mot de passe
+        password_confirmation: Confirmation du mot de passe
+      workspace:
+        name: Nom
+        project: Projet
+    models:
+      account: Compte
+      environment: Environnement
+      key_value_store: Magasin clé-valeur
+      project: Projet
+      statefile: Fichier d'état
+      team: Équipe
+      token: Jeton
+      trust_asset: Actif de confiance
+      user: Utilisateur
+      workspace: Espace de travail
+    placeholders:
+      user:
+        email_address: Saisissez votre adresse courriel
+        password: Saisissez votre mot de passe
+        password_confirmation: Confirmez votre mot de passe
+  application:
+    org_menu:
+      profile: Profil
+    project_menu:
+      all_spaces: Tous les espaces
+      profile: Profil
+  controllers:
+    admin:
+      unauthorized: Non autorisé
+    application:
+      password_change_required: Changement de mot de passe requis
+    registrations:
+      sign_up_failed: Échec de l'inscription
+      signed_up: Inscription réussie
+    sessions:
+      login_failure: Adresse courriel ou mot de passe invalide
+      oauth_failure: Échec de la connexion OAuth
+      oauth_success: Connecté avec OAuth
+      rate_limit: Trop de requêtes. Veuillez réessayer plus tard
+    users:
+      profile_updated: Profil mis à jour
+  email_verifications:
+    create:
+      notice: Courriel de vérification envoyé
+      please_wait: Veuillez patienter avant de demander un autre courriel de vérification
+    edit:
+      already_confirmed: Adresse courriel déjà confirmée
+      failed: Échec de la vérification
+      success: Adresse courriel vérifiée
+      unauthorized: Non autorisé
+    invalid_or_expired: Ce lien de vérification est invalide ou a expiré
+  globals:
+    back: Retour
+    cancel: Annuler
+    confirm: Confirmer
+    copied: Copié
+    created: Créé
+    destroyed: Supprimé
+    new: Nouveau
+    next: Suivant
+    organization: Organisation
+    projects: Projets
+    save: Enregistrer
+    search: Rechercher
+    subscription: Abonnement
+    update: Modifier
+    updated: Mis à jour
+    workspaces: Espaces de travail
+  layouts:
+    application:
+      logout: Déconnexion
+    navbar:
+      admin: Administration
+      dashboard: Tableau de bord
+    public:
+      switch_account_to_english: Passer le compte en anglais
+      switch_account_to_french: Passer le compte en français
+  member:
+    accounts:
+      new:
+        company_name: Nom de l'entreprise
+        continue: Continuer
+        let_setupup_account: Configurons votre compte
+        select: Sélectionner
+        step1: Étape 1
+        step2: Étape 2
+    member_controller:
+      access_denied: Accès refusé
+    organizations:
+      edit:
+        sub_title: Modifier les détails de l'organisation
+        title: Modifier l'organisation
+      environment_fields:
+        environment_name_with_example: Nom de l'environnement (ex. staging)
+        remove: Supprimer
+      fields:
+        add_environments: Ajouter des environnements
+        environments: Environnements
+      index:
+        actions: Actions
+        copy: Copier
+        organization: Organisation
+        organizations: Organisations
+        projects: Projets
+        remove: Supprimer
+        search: Rechercher
+        update: Modifier
+        workspaces: Espaces de travail
+      new:
+        sub_title: Créer une nouvelle organisation
+        title: Nouvelle organisation
+      search:
+        search: Rechercher
+    organizations_helper:
+      index_page_name:
+        page_name: Organisations
+    projects:
+      edit:
+        sub_title: Modifier les détails du projet
+        title: Modifier le projet
+      index:
+        actions: Actions
+        copy: Copier
+        organization: Organisation
+        project: Projet
+        projects: Projets
+        remove: Supprimer
+        search: Rechercher
+        update: Modifier
+        workspaces: Espaces de travail
+      new:
+        sub_title: Créer un nouveau projet
+        title: Nouveau projet
+      search:
+        search: Rechercher
+    state_store_items:
+      datum_name:
+        statefiles: Fichiers d'état
+      index:
+        confirm_copy: Confirmer la copie
+        confirm_delete: Confirmer la suppression
+        confirm_pin: Confirmer l'épinglage
+        copy_hint: Copier la valeur dans le presse-papiers
+        delete_hint: Supprimer définitivement cet élément
+        pin_hint: Épingler cet élément en haut
+        state_files: Fichiers d'état
+        tokens: Jetons
+        workspace: Espace de travail
+      show:
+        confirm_delete: Confirmer la suppression
+        delete: Supprimer
+        delete_hint: Supprimer définitivement cet élément
+        instance: Instance
+        provider: Fournisseur
+        resources_list: Liste des ressources
+        state_files: Fichiers d'état
+        statefile: Fichier d'état
+    state_stores:
+      fields:
+        select_or_type_for_new_project: Sélectionnez ou saisissez un nouveau nom de projet
+      form_search:
+        all_organizations: Toutes les organisations
+        all_projects: Tous les projets
+        confirm_change: Confirmer le changement
+      index:
+        last_update: Dernière mise à jour
+        resources: Ressources
+        state_store: Magasin d'état
+        state_stores: Magasins d'état
+        versions: Versions
+      new:
+        sub_title: Créer un nouveau magasin d'état
+        title: Nouveau magasin d'état
+    token_workspaces:
+      datum_name:
+        token: Jeton
+      index:
+        confirm_delete: Confirmer la suppression
+        delete_hint: Supprimer définitivement ce jeton
+        state_files: Fichiers d'état
+        statefile: Fichier d'état
+        token: Jeton
+      new:
+        sub_title: Créer un nouveau jeton d'espace de travail
+        title: Nouveau jeton
+      show:
+        state_files: Fichiers d'état
+        statefile: Fichier d'état
+        tokens: Jetons
+        you_can_read_only_one_time: Vous ne pouvez consulter ce jeton qu'une seule fois
+    tree_views:
+      index:
+        users_organization: Hiérarchie de l'organisation
+    wizards:
+      organization:
+        create_organization: Créer une organisation
+      project:
+        create_projects: Créer des projets
+        environments: Environnements
+        project_name: Nom du projet
+      steps:
+        organization_and_environments: Organisation et environnements
+        project: Projet
+        workspace: Espace de travail
+      workspace:
+        create_workspaces: Créer des espaces de travail
+        environments: Environnements
+        workspace_name: Nom de l'espace de travail
+    workspaces:
+      edit:
+        sub_title: Modifier les détails de l'espace de travail
+        title: Modifier l'espace de travail
+      index:
+        copy: Copier
+        organization: Organisation
+        project: Projet
+        remove: Supprimer
+        search: Rechercher
+        update: Modifier
+        workspace: Espace de travail
+        workspaces: Espaces de travail
+      new:
+        sub_title: Créer un nouvel espace de travail
+        title: Nouvel espace de travail
+      search:
+        search: Rechercher
+  passwords:
+    create:
+      instructions_sent: Instructions de réinitialisation du mot de passe envoyées
+    edit:
+      new_password: Nouveau mot de passe
+      repeat_new_password: Répéter le nouveau mot de passe
+      reset_password: Réinitialiser le mot de passe
+      title: Changer le mot de passe
+    invalid_or_expired: Ce lien de réinitialisation est invalide ou a expiré
+    new:
+      need_account: Besoin d'un compte ?
+      reset_instructions: Instructions de réinitialisation
+      sign_up: S'inscrire
+      title: Mot de passe oublié
+    update:
+      did_not_match: Les mots de passe ne correspondent pas
+      password_updated: Mot de passe mis à jour
+  registrations:
+    new:
+      accept: Accepter
+      already_have_account: Vous avez déjà un compte ?
+      conditions: Conditions générales
+      forgot_password: Mot de passe oublié ?
+      log_in: Connexion
+      title: Créer un compte
+  sessions:
+    new:
+      forgot_password: Mot de passe oublié ?
+      need_account: Besoin d'un compte ?
+      sign_up: S'inscrire
+      title: Connexion
