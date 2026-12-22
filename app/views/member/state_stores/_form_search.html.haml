@@ -6,7 +6,7 @@
           as: :select,
           collection: Current.organizations.order(:name),
           selected: @item.organization_id,
-          include_blank: "Toutes les organisations",
+          include_blank: t('.all_organizations'),
           required: false,
           wrapper_html: { class: "mb-0" },
           input_html: { data: { controller: "tom-select", action: "change->cascade-form#refresh" } }
@@ -15,7 +15,7 @@
           as: :select,
           collection: @available_projects,
           selected: @item.project_id,
-          include_blank: "Tous les projets",
+          include_blank: t('.all_projects'),
           disabled: @item.organization_id.blank?,
           required: false,
           wrapper_html: { class: "mb-0" },
@@ -50,5 +50,5 @@
       -#         input_html: { multiple: true, data: { controller: "tom-select" }, placeholder: "Sélectionner des environnements..." }
 
     .mt-5
-      %button.btn.btn-primary.w-100{ type: "submit" } Confirm changes
+      %button.btn.btn-primary.w-100{ type: "submit" }= t('.confirm_change')
       = link_to "Reset to defaults", member_state_stores_path, class: "btn btn-link w-100"

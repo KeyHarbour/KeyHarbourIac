@@ -7,18 +7,6 @@
 
   .col-auto
     .btn-list
-      -# = link_to search_member_projects_path(project: @item.slice(:name, :description, :status, :organization_id)),
-      -#   class: "btn",
-      -#   data: {turbo_frame: "offcanvas_content" } do
-      -#   = icon 'search'
-      -#   = t('.search')
-
-      -# = link_to new_member_state_store_path,
-      -#   class: "btn btn-primary",
-      -#   data: {turbo_frame: "offcanvas_content" } do
-      -#   = icon 'plus'
-      -#   = t('.state_store')
-
       = link_to organization_member_wizard_path,
         class: "btn btn-primary btn-sm" do
         = icon 'plus'

@@ -1,6 +1,6 @@
 
 .card-header
   %ul.steps.steps-green.steps-counter.my-4
-    %li.step-item{class: target == 'organization' ? 'active' : ''} Organization & Environments
-    %li.step-item{class: target == 'project' ? 'active' : ''} Project
-    %li.step-item{class: target == 'workspace' ? 'active' : ''} Workspace
+    %li.step-item{class: target == 'organization' ? 'active' : ''}= t('.organization_and_environments')
+    %li.step-item{class: target == 'project' ? 'active' : ''}= t('.project')
+    %li.step-item{class: target == 'workspace' ? 'active' : ''}= t('.workspace')

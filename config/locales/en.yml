@@ -1,31 +1,286 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
+---
 en:
-  hello: "Hello world"
+  activerecord:
+    attributes:
+      account:
+        country_code: Country
+        first_name: First name
+        last_name: Last name
+        name: Name
+        province_code: State or province
+      organization:
+        environment_names: Environment names
+        name: Name
+      project:
+        name: Name
+        organization: Organization
+      state_store:
+        environment_ids: Environments
+        organization_id: Organization
+        project_id: Project
+        workspace: Workspace
+        workspace_id: Workspace
+      token_workspace:
+        environment_id: Environment
+        expiration: Expiration date
+        name: Name
+      user:
+        email_address: Email address
+        password: Password
+        password_confirmation: Password confirmation
+      workspace:
+        name: Name
+        project: Project
+    models:
+      account: Account
+      environment: Environment
+      key_value_store: Key-value store
+      project: Project
+      statefile: Statefile
+      team: Team
+      token: Token
+      trust_asset: Trust asset
+      user: User
+      workspace: Workspace
+    placeholders:
+      user:
+        email_address: Enter your email address
+        password: Enter your password
+        password_confirmation: Confirm your password
+  application:
+    org_menu:
+      profile: Profile
+    project_menu:
+      all_spaces: All spaces
+      profile: Profile
+  controllers:
+    admin:
+      unauthorized: Unauthorized
+    application:
+      password_change_required: Password change required
+    registrations:
+      sign_up_failed: Sign-up failed
+      signed_up: Signed up
+    sessions:
+      login_failure: Invalid email or password
+      oauth_failure: OAuth sign-in failed
+      oauth_success: Signed in with OAuth
+      rate_limit: Too many requests. Please try again later
+    users:
+      profile_updated: Profile updated
+  email_verifications:
+    create:
+      notice: Verification email sent
+      please_wait: Please wait before requesting another verification email
+    edit:
+      already_confirmed: Email already confirmed
+      failed: Verification failed
+      success: Email verified
+      unauthorized: Unauthorized
+    invalid_or_expired: This verification link is invalid or has expired
+  globals:
+    back: Back
+    cancel: Cancel
+    confirm: Confirm
+    copied: Copied
+    created: Created
+    destroyed: Deleted
+    new: New
+    next: Next
+    organization: Organization
+    projects: Projects
+    save: Save
+    search: Search
+    subscription: Subscription
+    update: Update
+    updated: Updated
+    workspaces: Workspaces
+  layouts:
+    application:
+      logout: Log out
+    navbar:
+      admin: Admin
+      dashboard: Dashboard
+    public:
+      switch_account_to_english: Switch account to English
+      switch_account_to_french: Switch account to French
+  member:
+    accounts:
+      new:
+        company_name: Company name
+        continue: Continue
+        let_setupup_account: Let's set up your account
+        select: Select
+        step1: Step 1
+        step2: Step 2
+    member_controller:
+      access_denied: Access denied
+    organizations:
+      edit:
+        sub_title: Update organization details
+        title: Edit organization
+      environment_fields:
+        environment_name_with_example: Environment name (e.g., staging)
+        remove: Remove
+      fields:
+        add_environments: Add environments
+        environments: Environments
+      index:
+        actions: Actions
+        copy: Copy
+        organization: Organization
+        organizations: Organizations
+        projects: Projects
+        remove: Remove
+        search: Search
+        update: Update
+        workspaces: Workspaces
+      new:
+        sub_title: Create a new organization
+        title: New organization
+      search:
+        search: Search
+    organizations_helper:
+      index_page_name:
+        page_name: Organizations
+    projects:
+      edit:
+        sub_title: Update project details
+        title: Edit project
+      index:
+        actions: Actions
+        copy: Copy
+        organization: Organization
+        project: Project
+        projects: Projects
+        remove: Remove
+        search: Search
+        update: Update
+        workspaces: Workspaces
+      new:
+        sub_title: Create a new project
+        title: New project
+      search:
+        search: Search
+    state_store_items:
+      datum_name:
+        statefiles: Statefiles
+      index:
+        confirm_copy: Confirm copy
+        confirm_delete: Confirm delete
+        confirm_pin: Confirm pin
+        copy_hint: Copy value to clipboard
+        delete_hint: Permanently delete this item
+        pin_hint: Pin this item to the top
+        state_files: State files
+        tokens: Tokens
+        workspace: Workspace
+      show:
+        confirm_delete: Confirm delete
+        delete: Delete
+        delete_hint: Permanently delete this item
+        instance: Instance
+        provider: Provider
+        resources_list: Resources list
+        state_files: State files
+        statefile: Statefile
+    state_stores:
+      fields:
+        select_or_type_for_new_project: Select or type a new project name
+      form_search:
+        all_organizations: All organizations
+        all_projects: All projects
+        confirm_change: Confirm change
+      index:
+        last_update: Last update
+        resources: Resources
+        state_store: State store
+        state_stores: State stores
+        versions: Versions
+      new:
+        sub_title: Create a new state store
+        title: New state store
+    token_workspaces:
+      datum_name:
+        token: Token
+      index:
+        confirm_delete: Confirm delete
+        delete_hint: Permanently delete this token
+        state_files: State files
+        statefile: Statefile
+        token: Token
+      new:
+        sub_title: Create a new workspace token
+        title: New token
+      show:
+        state_files: State files
+        statefile: Statefile
+        tokens: Tokens
+        you_can_read_only_one_time: You can only view this token once
+    tree_views:
+      index:
+        users_organization: Organization hierarchy
+    wizards:
+      organization:
+        create_organization: Create organization
+      project:
+        create_projects: Create projects
+        environments: Environments
+        project_name: Project name
+      steps:
+        organization_and_environments: Organization and environments
+        project: Project
+        workspace: Workspace
+      workspace:
+        create_workspaces: Create workspaces
+        environments: Environments
+        workspace_name: Workspace name
+    workspaces:
+      edit:
+        sub_title: Update workspace details
+        title: Edit workspace
+      index:
+        copy: Copy
+        organization: Organization
+        project: Project
+        remove: Remove
+        search: Search
+        update: Update
+        workspace: Workspace
+        workspaces: Workspaces
+      new:
+        sub_title: Create a new workspace
+        title: New workspace
+      search:
+        search: Search
+  passwords:
+    create:
+      instructions_sent: Password reset instructions sent
+    edit:
+      new_password: New password
+      repeat_new_password: Repeat new password
+      reset_password: Reset password
+      title: Change password
+    invalid_or_expired: This reset link is invalid or has expired
+    new:
+      need_account: Need an account?
+      reset_instructions: Reset instructions
+      sign_up: Sign up
+      title: Forgot password
+    update:
+      did_not_match: Passwords do not match
+      password_updated: Password updated
+  registrations:
+    new:
+      accept: Accept
+      already_have_account: Already have an account?
+      conditions: Terms and conditions
+      forgot_password: Forgot password?
+      log_in: Log in
+      title: Create account
+  sessions:
+    new:
+      forgot_password: Forgot password?
+      need_account: Need an account?
+      sign_up: Sign up
+      title: Sign in

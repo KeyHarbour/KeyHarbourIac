@@ -9,7 +9,7 @@ search:
     - app/ee/controllers
 data:
   write:
-    - config/locales/ee.keyharbour.%{locale}.yml
+    - config/locales/iac.keyharbour.%{locale}.yml
   read:
     - config/locales/**/*.%{locale}.yml
     - config/locales/%{locale}.yml
