@@ -1,3 +1,10 @@
+## v0.2.6 (2026-12-22)
+
+### Bug Fixes
+* Force yes for kamal update (5d25e55)
+
+---
+
 ## v0.2.5 (2026-12-22)
 
 ### Bug Fixes
