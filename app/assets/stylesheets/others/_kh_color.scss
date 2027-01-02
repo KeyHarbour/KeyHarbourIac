@@ -1,7 +1,17 @@
 :root {
   --kh_green: #5DEC89;
-  --kh_greendark: #0B5351;
+  --kh_greendark: #0B5351;  /* Base d'origine (800) */
+  --kh_greendark_700: #106A68; /* Survol bouton (hover) */
+  --kh_greendark_600: #17827F; /* Secondaire / liens sur fond clair */
+  --kh_greendark_500: #22A09C; /* Accent / icônes */
+  --kh_greendark_400: #37BEBA; /* Accent clair / indicateurs actifs */
+  --kh_greendark_300: #70CCCA; /* Bordures accentuées */
+  --kh_greendark_200: #A8DCDB; /* Bordures douces / séparateurs */
+  --kh_greendark_100: #D4EDED; /* Fond de badge / élément sélectionné */
+  --kh_greendark_50:  #EDF8F7;
+  --kh_lightgreen: #E2EDED;
   --kh_lightgrey: #889696;
+  --kh_light:oklch(71.55% 0 0deg);
   --kh_grey: #092327;
   --kh_orange: #ED6A5A;
   --primary: var(--kh_greendark);
@@ -27,7 +37,7 @@
     color: white;
 
     &:hover {
-      background-color: var(--kh_lightgrey);
+      background-color: var(--kh_light);
     }
   }
 
@@ -54,6 +64,11 @@
   &.kh_white{
     color: #ffffff;
   }
+
+  &.kh_green{
+    background-color: var(--kh_green);
+    color: var(--kh_lightgrey);
+  }
 }
 [data-bs-theme-primary=kh] {
   --tblr-primary: var(--kh_greendark);
@@ -73,6 +88,18 @@ h1, h2, h3 {
   color: var(--kh_greendark)
 }
 
+.kh_bg_kh_greendark {
+  --tblr-bg-opacity: 1;
+  background-color: color-mix(in oklab, var(--kh_greendark) calc(var(--tblr-bg-opacity, 1) * 100%), transparent) !important;
+}
+.kh_bg_kh_green {
+  --tblr-bg-opacity: 1;
+  background-color: color-mix(in oklab, var(--kh_green) calc(var(--tblr-bg-opacity, 1) * 100%), transparent) !important;
+}
+.kh_bg_kh_lightgreen {
+  --tblr-bg-opacity: 1;
+  background-color: color-mix(in oklab, var(--kh_lightgreen) calc(var(--tblr-bg-opacity, 1) * 100%), transparent) !important;
+}
 .kh_bg_keyvalue {
   --tblr-bg-opacity: 1;
   background-color: color-mix(in oklab, var(--kh_keyvalue) calc(var(--tblr-bg-opacity, 1) * 100%), transparent) !important;
